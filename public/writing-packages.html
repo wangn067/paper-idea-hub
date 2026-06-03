@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写作素材包 - ResearchMate</title><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="writing-packages">
+  <header><div class="topbar"><div class="brand"><strong>ResearchMate</strong><span>写作素材包</span></div><nav><a href="index.html">首页</a><a href="papers.html">论文库</a><a href="ideas.html">我的想法</a><a href="ai-advice.html">AI 意见</a><a href="search.html">搜索</a><a href="writing-packages.html">写作素材包</a></nav></div></header>
+  <main>
+    <div id="notice" hidden></div>
+    <div class="page-title"><h1>写作素材包</h1></div>
+    <section class="grid two">
+      <div class="panel">
+        <h2>生成素材包</h2>
+        <form id="package-form">
+          <label>写作主题<input name="topic" required></label>
+          <label>关键词<input name="q"></label>
+          <label>标签<input name="tag"></label>
+          <label>论文位置<input name="paper_section"></label>
+          <button type="submit">检索并整理</button>
+        </form>
+        <div id="generated-package" style="margin-top:14px;"></div>
+      </div>
+      <div class="panel"><h2>已保存素材包</h2><div id="package-list" class="list"></div></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

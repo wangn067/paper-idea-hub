@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>论文详情 - ResearchMate</title><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="paper-detail">
+  <header><div class="topbar"><div class="brand"><strong>ResearchMate</strong><span>论文详情</span></div><nav><a href="index.html">首页</a><a href="papers.html">论文库</a><a href="ideas.html">我的想法</a><a href="ai-advice.html">AI 意见</a><a href="search.html">搜索</a><a href="writing-packages.html">写作素材包</a></nav></div></header>
+  <main>
+    <div id="notice" hidden></div>
+    <section id="paper-detail"></section>
+    <section class="grid two" style="margin-top:16px;">
+      <div class="panel">
+        <h2>阅读笔记</h2>
+        <form id="note-form" class="form-grid">
+          <label>类型<input name="note_type" value="摘要"></label>
+          <label>页码<input name="page_number"></label>
+          <label class="full">内容<textarea name="content" required></textarea></label>
+          <label class="full">原文摘录<textarea name="quote"></textarea></label>
+          <label>标签<input name="tags"></label>
+          <label>论文位置<input name="paper_section"></label>
+          <button class="full" type="submit">保存笔记</button>
+        </form>
+        <div id="notes" class="list" style="margin-top:14px;"></div>
+      </div>
+      <div class="panel">
+        <h2>AI 意见</h2>
+        <form id="detail-advice-form">
+          <label>标题<input name="title" required></label>
+          <label>AI 工具<input name="ai_tool"></label>
+          <label>原始问题<textarea name="original_question"></textarea></label>
+          <label>AI 回答<textarea name="ai_response" required></textarea></label>
+          <label>我的判断<textarea name="my_judgement"></textarea></label>
+          <label>采纳状态<select name="adoption_status"><option>未决定</option><option>已采纳</option><option>部分采纳</option><option>不采纳</option></select></label>
+          <button type="submit">保存 AI 意见</button>
+        </form>
+        <div id="related-advices" class="list" style="margin-top:14px;"></div>
+      </div>
+      <div class="panel">
+        <h2>关联想法</h2>
+        <div id="related-ideas" class="list"></div>
+      </div>
+      <div class="panel">
+        <h2>关系列表</h2>
+        <form id="link-form" class="form-grid">
+          <label>关联到类型<select name="to_type"><option value="idea">想法</option><option value="note">笔记</option><option value="paper">论文</option></select></label>
+          <label>关联到 ID<input name="to_id" required></label>
+          <label>关系类型<input name="relation_type" value="启发"></label>
+          <label>说明<input name="description"></label>
+          <button class="full" type="submit">保存关联</button>
+        </form>
+        <div id="links" class="list" style="margin-top:14px;"></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

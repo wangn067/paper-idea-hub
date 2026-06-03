@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>搜索 - ResearchMate</title><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="search">
+  <header><div class="topbar"><div class="brand"><strong>ResearchMate</strong><span>全局搜索</span></div><nav><a href="index.html">首页</a><a href="papers.html">论文库</a><a href="ideas.html">我的想法</a><a href="ai-advice.html">AI 意见</a><a href="search.html">搜索</a><a href="writing-packages.html">写作素材包</a></nav></div></header>
+  <main>
+    <div id="notice" hidden></div>
+    <section class="panel">
+      <h1>搜索</h1>
+      <form id="search-form" class="toolbar" style="margin-top:14px;">
+        <input name="q" placeholder="关键词">
+        <input name="tag" placeholder="标签">
+        <input name="paper_section" placeholder="论文位置">
+        <select name="adoption_status"><option value="">全部采纳状态</option><option>未决定</option><option>已采纳</option><option>部分采纳</option><option>不采纳</option></select>
+        <button type="submit">搜索</button>
+      </form>
+    </section>
+    <section id="search-results" class="grid two" style="margin-top:16px;"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

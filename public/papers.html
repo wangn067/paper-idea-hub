@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>论文库 - ResearchMate</title><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="papers">
+  <header><div class="topbar"><div class="brand"><strong>ResearchMate</strong><span>论文库</span></div><nav><a href="index.html">首页</a><a href="papers.html">论文库</a><a href="ideas.html">我的想法</a><a href="ai-advice.html">AI 意见</a><a href="search.html">搜索</a><a href="writing-packages.html">写作素材包</a></nav></div></header>
+  <main>
+    <div id="notice" hidden></div>
+    <div class="page-title"><h1>论文库</h1></div>
+    <section class="grid two">
+      <div class="panel">
+        <h2>新增 / 编辑论文</h2>
+        <form id="paper-form" class="form-grid">
+          <label>标题<input name="title" required></label>
+          <label>作者<input name="authors"></label>
+          <label>年份<input name="year" type="number"></label>
+          <label>来源<input name="source"></label>
+          <label>DOI<input name="doi"></label>
+          <label>链接<input name="url"></label>
+          <label>关键词<input name="keywords"></label>
+          <label>标签<input name="tags"></label>
+          <label>阅读状态<select name="reading_status"><option>待阅读</option><option>阅读中</option><option>已读</option><option>重点复读</option></select></label>
+          <label>上传 PDF<input id="pdf-upload" type="file" accept="application/pdf,.pdf"></label>
+          <label class="full">PDF 路径<input name="pdf_path"></label>
+          <input name="file_path" type="hidden">
+          <label class="full">摘要<textarea name="abstract"></textarea></label>
+          <label class="full">与我的研究关系<textarea name="relation_to_my_study"></textarea></label>
+          <div class="actions full"><button type="submit">保存论文</button><button id="reset-paper-form" class="secondary" type="button">清空</button></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>筛选</h2>
+        <form id="paper-filter" class="toolbar">
+          <input name="q" placeholder="标题、作者、摘要">
+          <input name="tag" placeholder="标签或关键词">
+          <select name="status"><option value="">全部状态</option><option>待阅读</option><option>阅读中</option><option>已读</option><option>重点复读</option></select>
+          <button type="submit">筛选</button>
+        </form>
+        <div id="paper-list" class="list"></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

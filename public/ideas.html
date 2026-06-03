@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的想法 - ResearchMate</title><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ideas">
+  <header><div class="topbar"><div class="brand"><strong>ResearchMate</strong><span>我的研究想法</span></div><nav><a href="index.html">首页</a><a href="papers.html">论文库</a><a href="ideas.html">我的想法</a><a href="ai-advice.html">AI 意见</a><a href="search.html">搜索</a><a href="writing-packages.html">写作素材包</a></nav></div></header>
+  <main>
+    <div id="notice" hidden></div>
+    <div class="page-title"><h1>我的想法</h1></div>
+    <section class="grid two">
+      <div class="panel">
+        <h2>新增 / 编辑想法</h2>
+        <form id="idea-form">
+          <label>标题<input name="title" required></label>
+          <label>内容<textarea name="content" required></textarea></label>
+          <label>标签<input name="tags"></label>
+          <label>关联论文 ID，用逗号分隔<input name="related_paper_ids"></label>
+          <label>可用于论文位置<input name="paper_section"></label>
+          <label>重要程度<select name="importance"><option>高</option><option selected>中</option><option>低</option></select></label>
+          <label>状态<select name="status"><option>萌芽</option><option>待验证</option><option>可写作</option><option>已采用</option><option>暂缓</option></select></label>
+          <button type="submit">保存想法</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>想法列表</h2>
+        <form id="idea-filter" class="toolbar">
+          <input name="tag" placeholder="标签">
+          <select name="status"><option value="">全部状态</option><option>萌芽</option><option>待验证</option><option>可写作</option><option>已采用</option><option>暂缓</option></select>
+          <button type="submit">筛选</button>
+        </form>
+        <div id="idea-list" class="list"></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
