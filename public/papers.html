@@ -1,46 +1,112 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>论文库 - ResearchMate</title><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>论文库 - ResearchMate</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="papers">
-  <header><div class="topbar"><div class="brand"><strong>ResearchMate</strong><span>论文库</span></div><nav><a href="index.html">首页</a><a href="papers.html">论文库</a><a href="ideas.html">我的想法</a><a href="ai-advice.html">AI 意见</a><a href="search.html">搜索</a><a href="writing-packages.html">写作素材包</a></nav></div></header>
-  <main>
+  <header>
+    <div><strong>ResearchMate</strong><span>论文库</span></div>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="papers.html">论文库</a>
+      <a href="ideas.html">我的想法</a>
+      <a href="ai-advice.html">AI 意见</a>
+      <a href="search.html">搜索</a>
+      <a href="writing-packages.html">写作素材包</a>
+    </nav>
+  </header>
+  <main class="paper-workspace">
     <div id="notice" hidden></div>
-    <div class="page-title"><h1>论文库</h1></div>
-    <section class="grid two">
-      <div class="panel">
-        <h2>新增 / 编辑论文</h2>
-        <form id="paper-form" class="form-grid">
-          <label>标题<input name="title" required></label>
-          <label>作者<input name="authors"></label>
-          <label>年份<input name="year" type="number"></label>
-          <label>来源<input name="source"></label>
-          <label>DOI<input name="doi"></label>
-          <label>链接<input name="url"></label>
-          <label>关键词<input name="keywords"></label>
-          <label>标签<input name="tags"></label>
-          <label>阅读状态<select name="reading_status"><option>待阅读</option><option>阅读中</option><option>已读</option><option>重点复读</option></select></label>
-          <label>上传 PDF<input id="pdf-upload" type="file" accept="application/pdf,.pdf"></label>
-          <label class="full">PDF 路径<input name="pdf_path"></label>
-          <input name="file_path" type="hidden">
-          <label class="full">摘要<textarea name="abstract"></textarea></label>
-          <label class="full">与我的研究关系<textarea name="relation_to_my_study"></textarea></label>
-          <div class="actions full"><button type="submit">保存论文</button><button id="reset-paper-form" class="secondary" type="button">清空</button></div>
-        </form>
+
+    <section class="paper-header">
+      <div>
+        <h1>论文库</h1>
+        <p class="muted">按类别集中浏览论文，快速查看阅读状态、AI 匹配度、关键词和下一步操作。</p>
       </div>
-      <div class="panel">
-        <h2>筛选</h2>
-        <form id="paper-filter" class="toolbar">
-          <input name="q" placeholder="标题、作者、摘要">
-          <input name="tag" placeholder="标签或关键词">
-          <select name="status"><option value="">全部状态</option><option>待阅读</option><option>阅读中</option><option>已读</option><option>重点复读</option></select>
-          <button type="submit">筛选</button>
-        </form>
-        <div id="paper-list" class="list"></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-open-details="paper-editor">新增论文</button>
+        <button class="secondary" type="button" data-open-details="zotero-tools">Zotero 导入</button>
       </div>
     </section>
+
+    <section class="panel paper-filter-panel">
+      <form id="paper-filter" class="paper-filter">
+        <input name="q" placeholder="搜索标题、作者、摘要、关键词">
+        <input name="tag" placeholder="标签或关键词">
+        <select name="status">
+          <option value="">全部状态</option>
+          <option>待读</option>
+          <option>在读</option>
+          <option>已读</option>
+          <option>精读</option>
+        </select>
+        <select name="group_by">
+          <option value="reading_status">按阅读状态分类</option>
+          <option value="tags">按标签分类</option>
+          <option value="year">按年份分类</option>
+          <option value="relevance">按匹配度分类</option>
+        </select>
+        <button type="submit">筛选</button>
+      </form>
+    </section>
+
+    <section id="paper-list" class="paper-categories"></section>
+
+    <details id="paper-editor" class="panel tool-details">
+      <summary>新增或编辑论文</summary>
+      <form id="paper-form" class="stack">
+        <label>标题<input name="title" required></label>
+        <label>作者<input name="authors"></label>
+        <div class="row">
+          <label>年份<input name="year" type="number"></label>
+          <label>阅读状态
+            <select name="reading_status">
+              <option>待读</option>
+              <option>在读</option>
+              <option>已读</option>
+              <option>精读</option>
+            </select>
+          </label>
+        </div>
+        <label>来源<input name="source"></label>
+        <div class="row">
+          <label>DOI<input name="doi"></label>
+          <label>URL<input name="url"></label>
+        </div>
+        <label>关键词<input name="keywords" placeholder="逗号分隔"></label>
+        <label>标签<input name="tags" placeholder="逗号分隔"></label>
+        <label>摘要<textarea name="abstract" rows="4"></textarea></label>
+        <label>与我的研究关系<textarea name="relation_to_my_study" rows="3"></textarea></label>
+        <label>AI 摘要<textarea name="ai_summary" rows="3"></textarea></label>
+        <div class="row">
+          <label>匹配度评分<input name="relevance_score" type="number" min="0" max="100"></label>
+          <label>匹配度理由<input name="relevance_reason"></label>
+        </div>
+        <label>PDF 路径<input name="file_path" placeholder="上传后自动填写，也可手动粘贴路径"></label>
+        <input id="pdf-upload" type="file" accept="application/pdf,.pdf">
+        <input name="storage_provider" type="hidden" value="local">
+        <input name="storage_key" type="hidden">
+        <div class="actions">
+          <button type="submit">保存论文</button>
+          <button id="reset-paper-form" class="secondary" type="button">清空</button>
+        </div>
+      </form>
+    </details>
+
+    <details id="zotero-tools" class="panel tool-details">
+      <summary>Zotero 导入与自动识别</summary>
+      <form id="zotero-import-form" class="stack">
+        <label>我的研究方向
+          <textarea name="research_direction" rows="4" placeholder="例如：生成式 AI 支持研究生论文写作、AI 反馈采纳、文献综述写作过程"></textarea>
+        </label>
+        <input id="zotero-import-file" type="file" accept=".bib,.ris">
+        <button type="submit">导入 BibTeX / RIS</button>
+      </form>
+      <p id="zotero-import-result" class="muted" hidden></p>
+    </details>
   </main>
   <script src="app.js"></script>
 </body>

@@ -8,26 +8,35 @@
 </head>
 <body data-page="home">
   <header>
-    <div class="topbar">
-      <div class="brand"><strong>ResearchMate</strong><span>个人文献、想法与 AI 意见管理系统</span></div>
-      <nav>
-        <a href="index.html">首页</a><a href="papers.html">论文库</a><a href="ideas.html">我的想法</a><a href="ai-advice.html">AI 意见</a><a href="search.html">搜索</a><a href="writing-packages.html">写作素材包</a>
-      </nav>
+    <div>
+      <strong>ResearchMate</strong>
+      <span>个人文献、想法与 AI 意见管理系统</span>
     </div>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="papers.html">论文库</a>
+      <a href="ideas.html">我的想法</a>
+      <a href="ai-advice.html">AI 意见</a>
+      <a href="search.html">搜索</a>
+      <a href="writing-packages.html">写作素材包</a>
+    </nav>
   </header>
   <main>
     <div id="notice" hidden></div>
-    <section class="page-title">
-      <div>
-        <h1>资料积累概览</h1>
-        <p class="muted">把论文、笔记、研究想法和 AI 建议沉淀成可复用的写作材料。</p>
-      </div>
-      <a class="button" href="papers.html">录入论文</a>
+    <section class="hero">
+      <h1>把读过的论文、写下的笔记、冒出来的想法和 AI 给过的建议沉淀成写作素材。</h1>
+      <p>第一版只做本地可用的稳定闭环：导入与激活、阅读与捕捉、反刍与连接、输出与创作。</p>
     </section>
-    <section id="stats" class="grid three"></section>
-    <section class="grid two" style="margin-top:16px;">
-      <div class="panel"><h2>最近论文</h2><div id="recent-papers" class="list"></div></div>
-      <div class="panel"><h2>最近想法</h2><div id="recent-ideas" class="list"></div></div>
+    <section id="stats" class="grid stats"></section>
+    <section class="grid two">
+      <div class="panel">
+        <h2>最近论文</h2>
+        <div id="recent-papers" class="list"></div>
+      </div>
+      <div class="panel">
+        <h2>最近想法</h2>
+        <div id="recent-ideas" class="list"></div>
+      </div>
     </section>
   </main>
   <script src="app.js"></script>

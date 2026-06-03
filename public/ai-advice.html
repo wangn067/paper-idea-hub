@@ -1,32 +1,69 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 意见 - ResearchMate</title><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 意见库 - ResearchMate</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="ai-advice">
-  <header><div class="topbar"><div class="brand"><strong>ResearchMate</strong><span>AI 意见库</span></div><nav><a href="index.html">首页</a><a href="papers.html">论文库</a><a href="ideas.html">我的想法</a><a href="ai-advice.html">AI 意见</a><a href="search.html">搜索</a><a href="writing-packages.html">写作素材包</a></nav></div></header>
+  <header>
+    <div><strong>ResearchMate</strong><span>AI 意见库</span></div>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="papers.html">论文库</a>
+      <a href="ideas.html">我的想法</a>
+      <a href="ai-advice.html">AI 意见</a>
+      <a href="search.html">搜索</a>
+      <a href="writing-packages.html">写作素材包</a>
+    </nav>
+  </header>
   <main>
     <div id="notice" hidden></div>
-    <div class="page-title"><h1>AI 意见库</h1></div>
     <section class="grid two">
       <div class="panel">
-        <h2>新增 / 编辑 AI 意见</h2>
-        <form id="advice-form">
+        <h1>保存 AI 意见</h1>
+        <form id="advice-form" class="stack">
           <label>标题<input name="title" required></label>
-          <label>AI 工具<input name="ai_tool" placeholder="ChatGPT、Claude 等"></label>
-          <label>原始问题<textarea name="original_question"></textarea></label>
-          <label>AI 回答<textarea name="ai_response" required></textarea></label>
-          <label>我的判断<textarea name="my_judgement"></textarea></label>
-          <label>采纳状态<select name="adoption_status"><option>未决定</option><option>已采纳</option><option>部分采纳</option><option>不采纳</option></select></label>
+          <div class="row">
+            <label>目标类型
+              <select name="target_type">
+                <option value="">无</option>
+                <option value="paper">论文</option>
+                <option value="note">笔记</option>
+                <option value="idea">想法</option>
+                <option value="writing_package">写作素材包</option>
+              </select>
+            </label>
+            <label>目标 ID<input name="target_id" type="number"></label>
+          </div>
+          <div class="row">
+            <label>AI 工具<input name="ai_tool" placeholder="ChatGPT / DeepSeek / Kimi"></label>
+            <label>模型<input name="model"></label>
+          </div>
+          <label>原始问题<textarea name="original_question" rows="3"></textarea></label>
+          <label>AI 回答<textarea name="ai_response" rows="5" required></textarea></label>
+          <label>我的判断<textarea name="my_judgement" rows="3"></textarea></label>
+          <div class="row">
+            <label>采纳状态
+              <select name="adoption_status">
+                <option>未处理</option>
+                <option>已采纳</option>
+                <option>部分采纳</option>
+                <option>不采纳</option>
+                <option>待验证</option>
+              </select>
+            </label>
+            <label>可用于论文位置<input name="paper_section"></label>
+          </div>
           <label>标签<input name="tags"></label>
-          <label>关联论文 ID<input name="related_paper_ids"></label>
-          <label>关联想法 ID<input name="related_idea_ids"></label>
-          <label>可用于论文位置<input name="paper_section"></label>
           <button type="submit">保存 AI 意见</button>
         </form>
       </div>
-      <div class="panel"><h2>AI 意见列表</h2><div id="advice-list" class="list"></div></div>
+      <div class="panel">
+        <h2>AI 意见列表</h2>
+        <div id="advice-list" class="list"></div>
+      </div>
     </section>
   </main>
   <script src="app.js"></script>
